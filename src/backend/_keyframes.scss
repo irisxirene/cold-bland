@@ -1,0 +1,37 @@
+// All keyframes are prefixed wg- so they never clash with Discord's own.
+
+@keyframes wg-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes wg-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@keyframes wg-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+}
+// opacity-only, so it runs on the GPU compositor without repainting
+@keyframes wg-breathe {
+  50% {
+    opacity: 0.4;
+  }
+}
+@keyframes wg-shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+@keyframes wg-pulse {
+  50% {
+    opacity: 0.5;
+    transform: scale(0.85);
+  }
+}

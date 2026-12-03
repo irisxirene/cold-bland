@@ -1,0 +1,17 @@
+@use 'backend' as *;
+
+// Filled buttons: soft pills that lift a little on hover and press in on click.
+#{c(button lookFilled)} {
+  border-radius: v('radius.button');
+  transition:
+    transform dur(0.2s) $spring,
+    box-shadow dur(0.2s) ease,
+    filter dur(0.2s) ease;
+}
+#{c(button lookFilled)}:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -6px color-mix(in srgb, #{v('accent')} 70%, transparent);
+}
+#{c(button lookFilled)}:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+}

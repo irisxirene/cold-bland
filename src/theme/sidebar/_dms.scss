@@ -1,0 +1,14 @@
+@use 'backend' as *;
+
+// "Find or start a conversation": cool pill
+#{c(sidebar private searchBarComponent)} {
+  @include pill;
+  background: v('chatbox.bg');
+  box-shadow: 0 0 0 1px v('glass.border');
+  justify-content: center;
+}
+
+// DM rows: rounded hover / selected
+#{c(sidebar private channels)} [class*='interactive_'] {
+  border-radius: v('radius.small');
+}

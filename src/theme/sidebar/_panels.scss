@@ -1,0 +1,24 @@
+@use 'backend' as *;
+
+// User panel (avatar, mute, deafen, settings + voice connection): floating glass card
+#{c(sidebar panel panels)} {
+  @include glass;
+  border: none;
+  overflow: hidden;
+  // Snap to the layout grid: Discord insets the panel from the sidebar's edges, which left it
+  // ~10px short of the channel card's right edge. Pin it to the sidebar instead, so it spans the
+  // server list + channel card exactly, its right edge is flush with the card above, and its
+  // bottom sits on the same --gap line as the chat card. (The space above it is reserved by
+  // --custom-app-panels-height in layout/_frame.scss, so the gap to the card stays --gap.)
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: auto;
+  margin: 0;
+}
+
+// "Voice Connected" glows softly once when you connect
+#{c(sidebar panel voice rtcConnection connected)} {
+  animation: wg-fade-up dur(0.4s) ease-out;
+  text-shadow: 0 0 8px color-mix(in srgb, #{v('mint')} 60%, transparent);
+}

@@ -1,0 +1,12 @@
+@use 'backend' as *;
+
+// Search bars and text inputs: rounded, with a cool focus ring.
+#{c(header searchBar)} {
+  border-radius: v('radius.button');
+  background: v('chatbox.bg');
+  border-color: v('glass.border');
+}
+#{c(header searchBar)}:focus-within {
+  border-color: v('accent');
+  box-shadow: 0 0 0 2px color-mix(in srgb, #{v('accent')} 35%, transparent);
+}

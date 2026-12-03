@@ -1,0 +1,14 @@
+@use 'start' as *;
+/*! #{$themeName} v#{$version} by #{$author} - structure & class map based on ClearVision v7 (Apache-2.0) */
+
+// Functions, variables, mixins and the Discord class map.
+@use 'backend' as *;
+
+// The theme itself.
+@use 'theme';
+
+// Default settings: every value comes from src/settings (the single source shared with dist/).
+// Users override them in FrostGlass.theme.css; anything missing there falls back to these.
+@use 'settings';
+@include settings.root;
+@include settings.appearances;

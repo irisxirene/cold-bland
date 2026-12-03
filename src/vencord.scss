@@ -1,0 +1,8 @@
+@use 'start' as *;
+/*! #{$themeName} - Vencord add-on v#{$version} by #{$author} */
+
+// Functions, variables, mixins and the Discord class map.
+@use 'backend' as *;
+
+// Fixes and styling for Vencord's own UI and popular plugins.
+@use 'vencord-theme';

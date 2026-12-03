@@ -1,0 +1,13 @@
+// Theme identity. Rename the theme here (and the dist/ file name) - everything else follows.
+$version: '0.1.0';
+$themeName: 'FrostGlass';
+$author: 'irisxirene';
+$desc: 'Light, frosty glassmorphism theme for Vencord.';
+
+// GitHub links. Replace YOUR-REPO once the repository exists.
+$repo: 'YOUR-REPO';
+$src: 'https://github.com/irisxirene/#{$repo}';
+$website: 'https://irisxirene.github.io/#{$repo}'; // GitHub Pages host for the compiled CSS
+
+$main_import: 'main.css'; // compiled from src/main.scss
+$vc_import: 'vencord.css'; // compiled from src/vencord.scss

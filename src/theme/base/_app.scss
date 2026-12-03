@@ -1,0 +1,11 @@
+@use 'backend' as *;
+
+// Clear the default page backgrounds so the wallpaper layer shows through.
+:is(html, body, #{c(main appMount)}) {
+  background: none;
+}
+
+// Cool overlay over the whole app (strength per appearance: --background-overlay).
+#{c(main appContainer)} {
+  background: v('bg.overlay');
+}

@@ -1,0 +1,60 @@
+@use 'backend' as *;
+
+// people in a voice channel slide in when they join
+#{c(sidebar server channels voice user)} {
+  animation: wg-slide-in dur(0.3s) ease-out both;
+}
+// someone talking: breathing ice ring. The ring is painted once on a pseudo-element and
+// only its opacity animates (GPU), instead of repainting a box-shadow every frame.
+#{c(sidebar server channels voice avatar)}[style*='--status-speaking'] {
+  position: relative;
+  border-radius: 50%;
+}
+#{c(sidebar server channels voice avatar)}[style*='--status-speaking']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 2px v('ice'), 0 0 10px v('ice');
+  pointer-events: none;
+  animation: wg-breathe calc(1.4s * #{v('motion')}) ease-in-out infinite;
+}
+#{c(sidebar server channels voice usernameSpeaking)} {
+  color: v('accent.text');
+}
+
+// call controls: one frosted pill, round buttons
+#{c(call buttonsWrapper)} {
+  @include glass($radius: 999px);
+  padding: 4px;
+}
+#{c(call buttonSection)} {
+  background: none;
+}
+#{c(call centerButton)} {
+  border-radius: 999px;
+  transition: transform dur(0.2s) $spring;
+}
+#{c(call centerButton)}:hover {
+  transform: scale(1.08);
+}
+#{c(call centerButton)}#{c(call primaryDark)} {
+  background-color: transparent;
+}
+#{c(call centerButton)}#{c(call primaryDark)}:hover {
+  background-color: v('tint.strong');
+}
+#{c(call colorable)}#{c(call disconnect)} {
+  background-color: v('danger');
+}
+
+// video & stream tiles: rounded, cool edge on whoever is speaking
+#{c(call tile)} {
+  border-radius: v('radius');
+  overflow: hidden;
+  animation: wg-zoom-in dur(0.3s) ease-out;
+}
+#{c(call tileBorder)}[class*='speaking'] {
+  border-radius: v('radius');
+  box-shadow: inset 0 0 0 2px v('ice'), inset 0 0 12px v('ice');
+}

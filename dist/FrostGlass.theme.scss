@@ -1,0 +1,36 @@
+@use 'start' as *;
+@use 'settings';
+/**
+ * @name #{$themeName}
+ * @author #{$author}
+ * @version #{$version}
+ * @description #{$desc} Edit the settings below to make it yours.
+ * @source #{$src}
+ * @website #{$website}
+ */
+
+/* CREDITS
+ * Project structure and the Discord class map come from ClearVision v7
+ * by the ClearVision Team (Apache-2.0) - https://github.com/ClearVision/ClearVision-v7
+ * All FrostGlass styles are written from scratch.
+ */
+
+/* Loads the theme. Don't remove these lines. */
+@import url('#{$website}/#{$main_import}');
+@import url('#{$website}/#{$vc_import}');
+
+/* ==========================================================================
+   SETTINGS - change a value, save, then press Ctrl+R in Discord.
+   Delete a line to go back to its default.
+   ========================================================================== */
+@include settings.root($user: true);
+
+/* ==========================================================================
+   PER APPEARANCE (Discord Settings > Appearance)
+   Last number of each rgba() = strength (0-1).
+   ========================================================================== */
+@include settings.appearances($user: true);
+
+/* ==========================================================================
+   YOUR OWN CSS - anything below here overrides the theme.
+   ========================================================================== */

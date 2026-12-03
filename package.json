@@ -1,0 +1,23 @@
+{
+  "name": "frostglass-theme",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Light, frosty glassmorphism theme for Vencord.",
+  "license": "Apache-2.0",
+  "author": "irisxirene",
+  "scripts": {
+    "test": "sass src:test --load-path=src --style=expanded --no-source-map --no-charset && sass dist:test --load-path=src --style=expanded --no-source-map --no-charset && node scripts/build-local.mjs",
+    "build": "npm run build:min && npm run build:dist",
+    "build:min": "sass src:public --load-path=src --style=compressed --no-source-map --no-charset && postcss public/*.css -r -u autoprefixer --no-map",
+    "build:dist": "sass dist:. --load-path=src --style=expanded --no-source-map --no-charset",
+    "build:ext": "npm test && node scripts/build-extension.mjs",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.5.1",
+    "postcss-cli": "^11.0.0",
+    "prettier": "^3.5.1",
+    "sass": "^1.83.4"
+  }
+}

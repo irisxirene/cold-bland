@@ -1,0 +1,8 @@
+@use 'backend' as *;
+
+// Link / bot embeds: small glass cards
+#{c(embeds embedFull)} {
+  background: v('tint');
+  border-radius: v('radius.small');
+  box-shadow: 0 0 0 1px v('glass.border');
+}

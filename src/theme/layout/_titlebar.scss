@@ -1,0 +1,35 @@
+@use 'start' as *;
+@use 'backend' as *;
+
+#{c(title bar)} {
+  background: transparent;
+}
+
+// theme name as a small glass pill at the top-left (macOS keeps its window buttons there)
+:is(.theme-dark, .theme-light):not(#{c(os mac)}) #{c(title leading container)}::before {
+  content: v('watermark');
+  order: 2;
+  margin-left: 10px;
+  padding: 1px 12px;
+  @include pill;
+  font-family: v('font.main');
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: linear-gradient(90deg, v('ice'), v('accent'), v('lavender'), v('ice')) 0 center / 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  box-shadow: inset 0 0 0 1px v('glass.border');
+}
+// the shimmer repaints every frame, so it only runs while the title bar is hovered
+:is(.theme-dark, .theme-light):not(#{c(os mac)}) #{c(title leading container)}:hover::before {
+  animation: wg-shimmer calc(3s * #{v('motion')}) linear infinite;
+}
+
+// label at the bottom of Discord's settings menu (keeps the credit)
+html #{c(settings sidebarInfo)}::after {
+  content: '#{$themeName} · structure from ClearVision';
+  color: v('text.muted');
+  font-size: 12px;
+}

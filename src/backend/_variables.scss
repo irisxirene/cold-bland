@@ -1,0 +1,75 @@
+@use 'sass:map';
+@use 'sass:string';
+
+/// Look up a theme setting by a short dotted path and return its CSS variable,
+/// e.g. v('glass.bg') -> var(--glass-bg). Keeps partials readable and catches typos at compile time.
+/// (Same idea as ClearVision's cv() helper.)
+@function v($path) {
+  $value: map.get($vars, $path);
+  @if not $value {
+    @error "Unknown FrostGlass variable \"#{$path}\". Add it to $vars in backend/_variables.scss.";
+  }
+  @return $value;
+}
+
+$vars: (
+  // colors
+  'accent': var(--accent-color),
+  'accent.hover': var(--accent-hover),
+  'accent.text': var(--accent-text), // accent readable as text (set per appearance)
+  'ice': var(--ice),
+  'lavender': var(--lavender),
+  'mint': var(--mint),
+  'snow': var(--snow),
+  'slate': var(--slate),
+  'danger': var(--danger-color),
+  'warning': var(--warning-color),
+  'success': var(--success-color),
+
+  // text (set per appearance)
+  'text': var(--text-color),
+  'text.muted': var(--text-muted-color),
+  'text.strong': var(--text-strong-color),
+  'text.on-accent': var(--text-on-accent),
+
+  // glass (set per appearance)
+  'glass.bg': var(--glass-bg),
+  'glass.bg.strong': var(--glass-bg-strong),
+  'glass.border': var(--glass-border),
+  'glass.highlight': var(--glass-highlight),
+  'glass.shadow': var(--glass-shadow),
+  'glass.blur': var(--glass-blur),
+  'glass.saturation': var(--glass-saturation),
+  'glass.filter': var(--glass-filter),
+  'tint': var(--tint),
+  'tint.strong': var(--tint-strong),
+
+  // shape & layout
+  'gap': var(--gap),
+  'radius': var(--radius),
+  'radius.small': var(--radius-small),
+  'radius.button': var(--button-radius),
+
+  // background
+  'bg.image': var(--background-image),
+  'bg.position': var(--background-position),
+  'bg.size': var(--background-size),
+  'bg.blur': var(--background-blur),
+  'bg.brightness': var(--background-brightness),
+  'bg.zoom': var(--background-zoom),
+  'bg.overlay': var(--background-overlay),
+
+  // chat box
+  'chatbox.bg': var(--chatbox-background),
+  'chatbox.radius': var(--chatbox-radius),
+  'chatbox.placeholder': var(--chatbox-placeholder),
+
+  // code blocks (set per appearance)
+  'code.bg': var(--code-background),
+
+  // fonts & misc
+  'font.main': var(--font-main),
+  'font.code': var(--font-code),
+  'motion': var(--motion),
+  'watermark': var(--watermark-name)
+);

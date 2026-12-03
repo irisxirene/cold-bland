@@ -1,0 +1,34 @@
+@use 'backend' as *;
+
+// Server list: transparent column, icons float over the wallpaper.
+#{c(guildList guilds)},
+#{c(guildList wrapper)} {
+  background: transparent;
+}
+
+// icons: springy grow + cool glow on hover
+#{c(guildList blobContainer)} {
+  transition:
+    transform dur(0.25s) $spring,
+    filter dur(0.25s) ease;
+}
+#{c(guildList blobContainer)}:hover {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, #{v('ice')} 70%, transparent));
+}
+
+// opened folders: soft glass backdrop
+#{c(guildList folderGroupBackground)} {
+  background: v('tint.strong');
+  border-radius: 16px;
+  box-shadow: 0 0 0 1px v('glass.border');
+}
+
+// Hide the "Add a Server" (+), "Discover" (compass) and "Download Apps" buttons at the bottom of the server list.
+// Matched by Discord's stable data-list-item-id attributes; :has() hides the whole row so no
+// empty slot is left behind.
+#{c(guildList listItem)}:has(
+    :is([data-list-item-id='guildsnav___create-join-button'], [data-list-item-id='guildsnav___guild-discover-button'], [data-list-item-id='guildsnav___app-download-button'])
+  ) {
+  display: none;
+}

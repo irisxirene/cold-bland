@@ -1,0 +1,38 @@
+@use 'backend' as *;
+
+// Message box: soft glass pill with a cool focus glow.
+#{c(chatForm channelTextArea)} {
+  background-color: v('chatbox.bg');
+  border: none;
+  border-radius: v('chatbox.radius');
+  box-shadow: 0 0 0 1px v('glass.border');
+  transition: box-shadow dur(0.2s) ease;
+}
+#{c(chatForm channelTextArea)}:focus-within {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, #{v('accent')} 60%, transparent),
+    0 0 14px -4px v('accent');
+}
+#{c(chatForm scrollableContainer)} {
+  background-color: transparent;
+}
+
+// your own placeholder text (not in locked channels, so "you can't send messages here" stays)
+#{c(chatForm channelTextArea)}:not(#{c(chatForm channelTextAreaDisabled)}) #{c(chatForm placeholder)} {
+  font-size: 0;
+}
+#{c(chatForm channelTextArea)}:not(#{c(chatForm channelTextAreaDisabled)}) #{c(chatForm placeholder)}::after {
+  content: v('chatbox.placeholder');
+  font-size: 1rem;
+}
+
+// typing dots in the palette
+#{c(chatForm typingDots)} :is(circle, [class*='dot_']):nth-child(1) {
+  fill: v('accent');
+}
+#{c(chatForm typingDots)} :is(circle, [class*='dot_']):nth-child(2) {
+  fill: v('ice');
+}
+#{c(chatForm typingDots)} :is(circle, [class*='dot_']):nth-child(3) {
+  fill: v('lavender');
+}

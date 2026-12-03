@@ -1,0 +1,47 @@
+@use 'backend' as *;
+
+// Right-click menus (role="menu" is stable across Discord updates) and tooltips: strong glass
+:is([role='menu'], #{c(popouts menus menu)}),
+#{c(tooltips tooltip)} {
+  @include glass($strong: true, $radius: 14px);
+  border: none;
+}
+:is([role='menu'], #{c(popouts menus menu)}) {
+  animation: wg-zoom-in dur(0.15s) ease-out;
+}
+#{c(tooltips tooltip)} {
+  border-radius: v('radius.small');
+}
+[class*='tooltipPointer'] {
+  display: none; // the arrow can't match a see-through background
+}
+
+// menu items: cool pill on hover (red "danger" items keep their warning color)
+[role^='menuitem'] {
+  border-radius: 999px;
+  transition: background-color dur(0.12s) ease;
+}
+#{c(popouts menus colorDefault)}#{c(popouts menus itemFocused)} {
+  background: linear-gradient(90deg, #{v('accent')}, color-mix(in srgb, #{v('lavender')} 80%, #{v('accent')}));
+  color: v('text.on-accent');
+}
+#{c(popouts menus colorDefault)}#{c(popouts menus itemFocused)} * {
+  color: inherit;
+}
+
+// dialogs & popouts: frosted, rounded (their color comes from --modal-background etc.)
+[role='dialog'] {
+  backdrop-filter: v('glass.filter');
+}
+
+// profile popout: rounded with a soft cool edge (Nitro profiles keep their own look)
+#{c(profile userPopout)}:not(#{c(profile customTheme)}) {
+  border-radius: v('radius');
+  box-shadow: 0 0 0 1px color-mix(in srgb, #{v('ice')} 45%, transparent), v('glass.shadow');
+}
+
+// full-screen layers on top of the app (Settings): frosted glass over the wallpaper
+#{c(main appLayer)} + #{c(main appLayer)} {
+  background: v('glass.bg.strong');
+  backdrop-filter: v('glass.filter');
+}

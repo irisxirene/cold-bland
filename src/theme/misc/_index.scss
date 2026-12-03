@@ -1,0 +1,59 @@
+@use 'backend' as *;
+
+::selection {
+  background: color-mix(in srgb, #{v('accent')} 40%, transparent);
+}
+
+// keyboard focus ring
+#{c(main focusRing)} {
+  box-shadow: 0 0 0 3px v('accent');
+}
+
+// thin cool scrollbars ...
+::-webkit-scrollbar-thumb {
+  border-radius: 999px !important;
+}
+:is(#{c(scroller thin)}, #{c(scroller auto)})::-webkit-scrollbar {
+  width: 8px;
+}
+:is(#{c(scroller thin)}, #{c(scroller auto)})::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+// ... or none at all (--scrollbars: hidden); scrolling still works with wheel and keys.
+// Only scroll containers are checked (not every element with *), to keep style recalcs cheap.
+$scrollers: '#{c(scroller base)}, #{c(scroller thin)}, #{c(scroller auto)}, #{c(scroller none)}';
+@container style(--scrollbars: hidden) {
+  :is(#{$scrollers}) {
+    scrollbar-width: none !important;
+  }
+  :is(#{$scrollers})::-webkit-scrollbar {
+    width: 0 !important;
+    height: 0 !important;
+  }
+}
+
+// Performance mode (--performance-mode: on). backdrop-filter is the theme's biggest cost: every
+// glass card re-blurs what is behind it whenever it repaints (e.g. each frame of a chat scroll).
+// Here all glass drops the live blur and the hover glows (filter repaints) are switched off.
+@container style(--performance-mode: on) {
+  body {
+    --glass-filter: none;
+  }
+  :is(#{c(guildList blobContainer)}, #{c(memberList member)} svg) {
+    filter: none !important;
+  }
+}
+
+// respect "Reduce Motion" (Discord accessibility setting or the OS setting)
+// Every FrostGlass animation/transition is scaled by --motion, so setting it to 0 turns
+// them all off without universal (*) selectors that get matched against every element.
+// (Discord already handles its own animations in reduce-motion mode.)
+.reduce-motion {
+  --motion: 0 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion: 0 !important;
+  }
+}

@@ -1,0 +1,10 @@
+// Theme partials, one folder per area of Discord (same layout idea as ClearVision).
+@forward 'base'; // Discord's color variables -> FrostGlass
+@forward 'layout'; // background, floating glass cards, title bar
+@forward 'general'; // buttons, inputs
+@forward 'sidebar'; // server list, channel list, DMs, user panel
+@forward 'chat'; // messages, chat box, embeds, reactions
+@forward 'members'; // member list
+@forward 'popouts'; // menus, tooltips, modals, profiles, settings layer
+@forward 'voice'; // voice channels & calls
+@forward 'misc'; // scrollbars, selection, focus, reduced motion

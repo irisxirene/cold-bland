@@ -1,0 +1,212 @@
+// ============================================================================
+// THE ONE PLACE WHERE EVERY SETTING AND ITS DEFAULT VALUE LIVES.
+//
+//   src/main.scss              -> emits ALL of them as the defaults (main.css)
+//   dist/FrostGlass.theme.scss  -> emits the user-facing ones, with their notes,
+//                                 as the editable settings file (FrostGlass.theme.css)
+//
+// So a value is changed once, here, and both files follow.
+//   s($value, $note, $user)   $user: false = internal, not shown in the settings file
+// Values containing commas (gradients, font lists) must be wrapped in ( ).
+// ============================================================================
+@use 'sass:map';
+@use 'sass:meta';
+@use 'sass:list';
+
+@function s($value, $note: null, $user: true) {
+  @return (value: $value, note: $note, user: $user);
+}
+
+// ---- :root settings, grouped into the sections shown in the settings file ----
+$root: (
+  'COLORS': (
+    'accent-color': s(#8ab4f8, 'main accent (buttons, selection, highlights)'),
+    'accent-hover': s(#6f9fef, 'accent on hover - best a little deeper'),
+    'ice': s(#9fdcf2, 'links & category names in dark modes, ping bar, speaking ring'),
+    'lavender': s(#b9aef5, 'second gradient color (selected channel, menus, title)'),
+    'mint': s(#8fdcc0, 'connected voice channel'),
+    'snow': s(#eef4fb, null, false),
+    'slate': s(#1e2838, null, false),
+    'danger-color': s(#ef7b8c),
+    'warning-color': s(#f3d38a, null, false),
+    'success-color': s(#8fdcc0),
+  ),
+  'STATUS': (
+    'online-color': s(#7fd9b2),
+    'idle-color': s(#f3d38a),
+    'dnd-color': s(#ef7b8c),
+    'streaming-color': s(#b39cf5, null, false),
+    'offline-color': s(#8e98aa),
+  ),
+  'BACKGROUND': (
+    'background-image':
+      s(
+        (
+          radial-gradient(ellipse 60% 55% at 18% 18%, rgba(159, 220, 242, 0.55), transparent 70%),
+          radial-gradient(ellipse 55% 50% at 85% 80%, rgba(185, 174, 245, 0.5), transparent 70%),
+          radial-gradient(ellipse 45% 40% at 60% 45%, rgba(138, 180, 248, 0.4), transparent 70%),
+          linear-gradient(160deg, #6f86a8, #8095bd 45%, #4a5a78)
+        ),
+        'default: a frosty dawn painted from the palette. To use a picture, replace the whole value with url(https://your-image-link.jpg) (must be https://)'
+      ),
+    'background-position': s(center, 'e.g. top, 30% 70%'),
+    'background-size': s(cover, 'cover = fill | contain = whole picture'),
+    'background-blur': s(0px, 'blur the picture, e.g. 8px (costs a little performance)'),
+    'background-brightness': s(1, '0.8 = darker, 1.2 = brighter'),
+    'background-zoom': s(1.03, null, false),
+  ),
+  'GLASS': (
+    'glass-blur': s(16px, 'frosting strength of all glass cards; 0px = clear (fastest on slow PCs)'),
+    'glass-saturation': s(1.4, 'color richness seen through the glass'),
+    // the live frosting used by every glass surface; performance mode swaps it for none
+    'glass-filter': s(blur(var(--glass-blur)) saturate(var(--glass-saturation)), null, false),
+  ),
+  'SHAPE & LAYOUT': (
+    'gap': s(10px, 'space between the floating cards'),
+    'radius': s(18px, 'card corners'),
+    'radius-small': s(10px, 'channel rows, embeds, code'),
+    'button-radius': s(999px, '999px = pill buttons'),
+  ),
+  'CHAT BOX': (
+    'chatbox-radius': s(16px),
+    'chatbox-placeholder': s('Write something cool ❄', 'text in the empty message box'),
+  ),
+  'FONTS (must be installed)': (
+    'font-main': s(('Nunito', 'gg sans', 'Helvetica Neue', Helvetica, Arial, sans-serif)),
+    'font-code': s(('JetBrains Mono', Consolas, 'gg mono', monospace)),
+  ),
+  'EXTRAS': (
+    'performance-mode': s(on, 'on = no live blur behind the glass and no hover glows: much smoother scrolling on slow PCs / big screens. Glass becomes clear tinted panels (use --background-blur for a soft wallpaper). off = full frosted glass'),
+    'motion': s(1, 'animation speed: 1 = normal, 2 = slower, 0 = off'),
+    'watermark-name': s('FrostGlass', 'name in the top-left of the title bar'),
+    'scrollbars': s(thin, 'thin = slim frosty bars | hidden = none (scroll with wheel / keys)'),
+  ),
+);
+
+// ---- per appearance (Discord Settings > Appearance) ----
+// --accent-text: the accent used as TEXT. Pale accents are unreadable on light glass,
+// so Light mixes in a dark slate; the dark appearances use --ice.
+$appearances: (
+  'LIGHT': (
+    selector: ':is(.theme-light, .theme-dark .theme-light)',
+    about: 'frosted white glass, slate text',
+    vars: (
+      'background-overlay': s(rgba(240, 247, 255, 0.35), 'tint over the whole wallpaper'),
+      'glass-bg': s(rgba(248, 251, 255, 0.6), 'channel list, chat, member list, user panel'),
+      'glass-bg-strong': s(rgba(248, 251, 255, 0.88), 'menus, popouts, modals, settings'),
+      'glass-border': s(rgba(60, 90, 130, 0.16), null, false),
+      'glass-highlight': s(rgba(255, 255, 255, 0.7), null, false),
+      'glass-shadow': s((0 10px 30px -12px rgba(40, 70, 110, 0.3)), null, false),
+      'tint': s(rgba(70, 110, 170, 0.08), null, false),
+      'tint-strong': s(rgba(70, 110, 170, 0.14), null, false),
+      'chatbox-background': s(rgba(250, 252, 255, 0.68), 'message box'),
+      'code-background': s(rgba(60, 90, 140, 0.08), null, false),
+      'text-color': s(#2a3850),
+      'text-muted-color': s(#63728a),
+      'text-strong-color': s(#121c2c, null, false),
+      'text-on-accent': s(#0f1a2a, null, false),
+      'accent-text': s(color-mix(in srgb, var(--accent-color) 50%, #10213a), null, false),
+    ),
+  ),
+  'ASH': (
+    selector: ':is(.theme-dark, .theme-light .theme-dark)',
+    about: 'light misty glass',
+    vars: (
+      'background-overlay': s(rgba(14, 22, 36, 0.12)),
+      'glass-bg': s(rgba(36, 48, 68, 0.34)),
+      'glass-bg-strong': s(rgba(34, 45, 64, 0.8)),
+      'glass-border': s(rgba(210, 230, 255, 0.16), null, false),
+      'glass-highlight': s(rgba(235, 245, 255, 0.1), null, false),
+      'glass-shadow': s((0 10px 30px -12px rgba(5, 12, 25, 0.5)), null, false),
+      'tint': s(rgba(220, 235, 255, 0.07), null, false),
+      'tint-strong': s(rgba(220, 235, 255, 0.13), null, false),
+      'chatbox-background': s(rgba(22, 32, 50, 0.3)),
+      'code-background': s(rgba(10, 18, 32, 0.4), null, false),
+      'text-color': s(#e8f0fa),
+      'text-muted-color': s(#aab8cc),
+      'text-strong-color': s(#ffffff, null, false),
+      'text-on-accent': s(#0f1a2a, null, false),
+      'accent-text': s(var(--ice), null, false),
+    ),
+  ),
+  'DARK': (
+    selector: ':is(.theme-darker, .theme-light .theme-darker)',
+    about: 'deeper night glass',
+    vars: (
+      'background-overlay': s(rgba(10, 16, 28, 0.25)),
+      'glass-bg': s(rgba(26, 36, 52, 0.48)),
+      'glass-bg-strong': s(rgba(22, 31, 46, 0.86)),
+      'glass-border': s(rgba(210, 230, 255, 0.13), null, false),
+      'glass-highlight': s(rgba(235, 245, 255, 0.07), null, false),
+      'glass-shadow': s((0 10px 30px -12px rgba(3, 8, 18, 0.6)), null, false),
+      'tint': s(rgba(220, 235, 255, 0.06), null, false),
+      'tint-strong': s(rgba(220, 235, 255, 0.11), null, false),
+      'chatbox-background': s(rgba(16, 24, 38, 0.4)),
+      'code-background': s(rgba(8, 14, 26, 0.45), null, false),
+      'text-color': s(#e6eef8),
+      'text-muted-color': s(#9fadc2),
+      'text-strong-color': s(#ffffff, null, false),
+      'text-on-accent': s(#0f1a2a, null, false),
+      'accent-text': s(var(--ice), null, false),
+    ),
+  ),
+  'ONYX': (
+    selector: ':is(.theme-midnight, .theme-light .theme-midnight)',
+    about: 'almost black, still frosty',
+    vars: (
+      'background-overlay': s(rgba(5, 8, 14, 0.42)),
+      'glass-bg': s(rgba(14, 19, 28, 0.66)),
+      'glass-bg-strong': s(rgba(10, 14, 22, 0.9)),
+      'glass-border': s(rgba(210, 230, 255, 0.1), null, false),
+      'glass-highlight': s(rgba(235, 245, 255, 0.05), null, false),
+      'glass-shadow': s((0 10px 30px -12px rgba(0, 0, 0, 0.75)), null, false),
+      'tint': s(rgba(220, 235, 255, 0.045), null, false),
+      'tint-strong': s(rgba(220, 235, 255, 0.09), null, false),
+      'chatbox-background': s(rgba(8, 12, 20, 0.55)),
+      'code-background': s(rgba(4, 8, 14, 0.5), null, false),
+      'text-color': s(#dde6f2),
+      'text-muted-color': s(#93a1b6),
+      'text-strong-color': s(#ffffff, null, false),
+      'text-on-accent': s(#0f1a2a, null, false),
+      'accent-text': s(var(--ice), null, false),
+    ),
+  ),
+);
+
+// ---- emitters ----------------------------------------------------------------
+// $user: false = every setting (defaults in main.css)
+//        true  = only user-facing ones, with notes (the settings file)
+
+@mixin _declare($vars, $user, $notes: true) {
+  @each $name, $e in $vars {
+    @if not $user or map.get($e, 'user') {
+      @if $user and $notes and map.get($e, 'note') {
+        /* #{map.get($e, 'note')} */
+      }
+      --#{$name}: #{meta.inspect(map.get($e, 'value'))};
+    }
+  }
+}
+
+@mixin root($user: false) {
+  :root {
+    @each $section, $vars in $root {
+      @if $user {
+        /* ---------- #{$section} ---------- */
+      }
+      @include _declare($vars, $user);
+    }
+  }
+}
+
+@mixin appearances($user: false) {
+  $first: true;
+  @each $label, $a in $appearances {
+    /* #{$label} - #{map.get($a, 'about')} */
+    #{map.get($a, 'selector')} {
+      // notes only on the first block, the others have the same lines
+      @include _declare(map.get($a, 'vars'), $user, $first);
+    }
+    $first: false;
+  }
+}

@@ -1,0 +1,12 @@
+@use 'backend' as *;
+
+// Member list rows: slide right on hover, avatar glows icy
+#{c(memberList memberInner)} {
+  transition: transform dur(0.2s) $spring;
+}
+#{c(memberList member)}:hover #{c(memberList memberInner)} {
+  transform: translateX(3px);
+}
+#{c(memberList member)}:hover svg {
+  filter: drop-shadow(0 0 4px color-mix(in srgb, #{v('ice')} 70%, transparent));
+}

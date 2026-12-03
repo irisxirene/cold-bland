@@ -1,0 +1,8 @@
+@use 'backend' as *;
+
+// Vencord settings pages: cards become small glass tiles
+:is(.vc-settings-card, .vc-addon-card, .vc-plugins-info-card) {
+  background: v('tint');
+  border: 1px solid v('glass.border');
+  border-radius: v('radius.small');
+}

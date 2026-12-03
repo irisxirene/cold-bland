@@ -1,0 +1,133 @@
+/**
+ * @name FrostGlass
+ * @author irisxirene
+ * @version 0.1.0
+ * @description Light, frosty glassmorphism theme for Vencord. Edit the settings below to make it yours.
+ * @source https://github.com/irisxirene/YOUR-REPO
+ * @website https://irisxirene.github.io/YOUR-REPO
+ */
+/* CREDITS
+ * Project structure and the Discord class map come from ClearVision v7
+ * by the ClearVision Team (Apache-2.0) - https://github.com/ClearVision/ClearVision-v7
+ * All FrostGlass styles are written from scratch.
+ */
+/* Loads the theme. Don't remove these lines. */
+@import url("https://irisxirene.github.io/YOUR-REPO/main.css");
+@import url("https://irisxirene.github.io/YOUR-REPO/vencord.css");
+/* ==========================================================================
+   SETTINGS - change a value, save, then press Ctrl+R in Discord.
+   Delete a line to go back to its default.
+   ========================================================================== */
+:root {
+  /* ---------- COLORS ---------- */
+  /* main accent (buttons, selection, highlights) */
+  --accent-color: #8ab4f8;
+  /* accent on hover - best a little deeper */
+  --accent-hover: #6f9fef;
+  /* links & category names in dark modes, ping bar, speaking ring */
+  --ice: #9fdcf2;
+  /* second gradient color (selected channel, menus, title) */
+  --lavender: #b9aef5;
+  /* connected voice channel */
+  --mint: #8fdcc0;
+  --danger-color: #ef7b8c;
+  --success-color: #8fdcc0;
+  /* ---------- STATUS ---------- */
+  --online-color: #7fd9b2;
+  --idle-color: #f3d38a;
+  --dnd-color: #ef7b8c;
+  --offline-color: #8e98aa;
+  /* ---------- BACKGROUND ---------- */
+  /* default: a frosty dawn painted from the palette. To use a picture, replace the whole value with url(https://your-image-link.jpg) (must be https://) */
+  --background-image: radial-gradient(ellipse 60% 55% at 18% 18%, rgba(159, 220, 242, 0.55), transparent 70%), radial-gradient(ellipse 55% 50% at 85% 80%, rgba(185, 174, 245, 0.5), transparent 70%), radial-gradient(ellipse 45% 40% at 60% 45%, rgba(138, 180, 248, 0.4), transparent 70%), linear-gradient(160deg, #6f86a8, #8095bd 45%, #4a5a78);
+  /* e.g. top, 30% 70% */
+  --background-position: center;
+  /* cover = fill | contain = whole picture */
+  --background-size: cover;
+  /* blur the picture, e.g. 8px (costs a little performance) */
+  --background-blur: 0px;
+  /* 0.8 = darker, 1.2 = brighter */
+  --background-brightness: 1;
+  /* ---------- GLASS ---------- */
+  /* frosting strength of all glass cards; 0px = clear (fastest on slow PCs) */
+  --glass-blur: 16px;
+  /* color richness seen through the glass */
+  --glass-saturation: 1.4;
+  /* ---------- SHAPE & LAYOUT ---------- */
+  /* space between the floating cards */
+  --gap: 10px;
+  /* card corners */
+  --radius: 18px;
+  /* channel rows, embeds, code */
+  --radius-small: 10px;
+  /* 999px = pill buttons */
+  --button-radius: 999px;
+  /* ---------- CHAT BOX ---------- */
+  --chatbox-radius: 16px;
+  /* text in the empty message box */
+  --chatbox-placeholder: "Write something cool ❄";
+  /* ---------- FONTS (must be installed) ---------- */
+  --font-main: "Nunito", "gg sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-code: "JetBrains Mono", Consolas, "gg mono", monospace;
+  /* ---------- EXTRAS ---------- */
+  /* on = no live blur behind the glass and no hover glows: much smoother scrolling on slow PCs / big screens. Glass becomes clear tinted panels (use --background-blur for a soft wallpaper). off = full frosted glass */
+  --performance-mode: on;
+  /* animation speed: 1 = normal, 2 = slower, 0 = off */
+  --motion: 1;
+  /* name in the top-left of the title bar */
+  --watermark-name: "FrostGlass";
+  /* thin = slim frosty bars | hidden = none (scroll with wheel / keys) */
+  --scrollbars: thin;
+}
+
+/* ==========================================================================
+   PER APPEARANCE (Discord Settings > Appearance)
+   Last number of each rgba() = strength (0-1).
+   ========================================================================== */
+/* LIGHT - frosted white glass, slate text */
+:is(.theme-light, .theme-dark .theme-light) {
+  /* tint over the whole wallpaper */
+  --background-overlay: rgba(240, 247, 255, 0.35);
+  /* channel list, chat, member list, user panel */
+  --glass-bg: rgba(248, 251, 255, 0.6);
+  /* menus, popouts, modals, settings */
+  --glass-bg-strong: rgba(248, 251, 255, 0.88);
+  /* message box */
+  --chatbox-background: rgba(250, 252, 255, 0.68);
+  --text-color: #2a3850;
+  --text-muted-color: #63728a;
+}
+
+/* ASH - light misty glass */
+:is(.theme-dark, .theme-light .theme-dark) {
+  --background-overlay: rgba(14, 22, 36, 0.12);
+  --glass-bg: rgba(36, 48, 68, 0.34);
+  --glass-bg-strong: rgba(34, 45, 64, 0.8);
+  --chatbox-background: rgba(22, 32, 50, 0.3);
+  --text-color: #e8f0fa;
+  --text-muted-color: #aab8cc;
+}
+
+/* DARK - deeper night glass */
+:is(.theme-darker, .theme-light .theme-darker) {
+  --background-overlay: rgba(10, 16, 28, 0.25);
+  --glass-bg: rgba(26, 36, 52, 0.48);
+  --glass-bg-strong: rgba(22, 31, 46, 0.86);
+  --chatbox-background: rgba(16, 24, 38, 0.4);
+  --text-color: #e6eef8;
+  --text-muted-color: #9fadc2;
+}
+
+/* ONYX - almost black, still frosty */
+:is(.theme-midnight, .theme-light .theme-midnight) {
+  --background-overlay: rgba(5, 8, 14, 0.42);
+  --glass-bg: rgba(14, 19, 28, 0.66);
+  --glass-bg-strong: rgba(10, 14, 22, 0.9);
+  --chatbox-background: rgba(8, 12, 20, 0.55);
+  --text-color: #dde6f2;
+  --text-muted-color: #93a1b6;
+}
+
+/* ==========================================================================
+   YOUR OWN CSS - anything below here overrides the theme.
+   ========================================================================== */

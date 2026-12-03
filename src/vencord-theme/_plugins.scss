@@ -1,0 +1,19 @@
+@use 'backend' as *;
+
+// ReadAllNotificationsButton: cool pill above the server list
+.vc-ranb-button {
+  @include pill;
+  background: color-mix(in srgb, #{v('accent')} 28%, transparent);
+  color: v('text.strong');
+  font-weight: 600;
+  transition: transform dur(0.2s) $spring;
+}
+.vc-ranb-button:hover {
+  transform: scale(1.05);
+  color: v('text.strong');
+}
+
+// SpotifyControls: let the glass show through
+#vc-spotify-player {
+  background: transparent;
+}

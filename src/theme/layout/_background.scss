@@ -1,0 +1,9 @@
+@use 'backend' as *;
+
+// Discord's wallpaper layer: paint the background image here.
+#{c(main bg)} {
+  background: v('bg.image') v('bg.position') / v('bg.size') no-repeat;
+  filter: blur(v('bg.blur')) brightness(v('bg.brightness'));
+  transform: scale(v('bg.zoom'));
+  z-index: -1; // below the app's cool overlay
+}

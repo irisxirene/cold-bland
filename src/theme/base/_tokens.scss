@@ -1,0 +1,137 @@
+@use 'backend' as *;
+
+// Discord paints almost everything from design-token variables defined on .theme-dark,
+// .theme-light, .theme-darker and .theme-midnight (single-class selectors).
+// Re-defining them here with the same specificity (this file loads later) re-colors the
+// whole app at once. Nitro profile themes (.custom-user-profile-theme.theme-*) and
+// high-contrast mode use stronger selectors, so they keep their own colors.
+
+:is(.theme-dark, .theme-light, .theme-darker, .theme-midnight) {
+  /* ---- app surfaces: see-through, the wallpaper and glass cards show instead ---- */
+  --background-base-lowest: transparent;
+  --background-base-lower: transparent;
+  --background-base-low: transparent;
+  --background-primary: transparent;
+  --background-secondary: transparent;
+  --background-secondary-alt: transparent;
+  --background-tertiary: transparent;
+  --background-accent: #{v('tint.strong')};
+  --chat-background: transparent;
+  --chat-background-default: transparent;
+  --home-background: transparent;
+  --app-frame-background: transparent;
+  --panel-bg: transparent;
+  --custom-channel-members-bg: transparent;
+  --background-gradient-chat: transparent;
+  --background-gradient-app-frame: transparent;
+  --background-gradient-lowest: transparent;
+  --background-gradient-lower: transparent;
+  --background-gradient-low: transparent;
+  --background-gradient-high: transparent;
+  --background-gradient-higher: transparent;
+  --background-gradient-highest: transparent;
+  --background-gradient-chat-preview: transparent;
+
+  /* ---- raised surfaces: popouts, menus, modals, cards ---- */
+  --background-surface-high: #{v('glass.bg.strong')};
+  --background-surface-higher: #{v('glass.bg.strong')};
+  --background-surface-highest: #{v('glass.bg.strong')};
+  --bg-surface-raised: #{v('glass.bg.strong')};
+  --modal-background: #{v('glass.bg.strong')};
+  --modal-footer-background: #{v('tint')};
+  --card-secondary-bg: #{v('tint')};
+  --background-code: #{v('code.bg')};
+  --background-scrim: rgba(10, 16, 28, 0.45);
+
+  /* ---- hover / selected tints ---- */
+  --background-mod-muted: #{v('tint')};
+  --background-mod-subtle: #{v('tint')};
+  --background-mod-normal: #{v('tint.strong')};
+  --background-mod-strong: #{v('tint.strong')};
+  --interactive-background-hover: #{v('tint')};
+  --interactive-background-active: #{v('tint.strong')};
+  --interactive-background-selected: color-mix(in srgb, #{v('accent')} 28%, transparent);
+  --message-background-hover: #{v('tint')};
+  --message-mentioned-background-default: color-mix(in srgb, #{v('ice')} 12%, transparent);
+  --message-mentioned-background-hover: color-mix(in srgb, #{v('ice')} 18%, transparent);
+  --message-highlight-background-default: color-mix(in srgb, #{v('accent')} 12%, transparent);
+  --message-highlight-background-hover: color-mix(in srgb, #{v('accent')} 18%, transparent);
+  --mention-background: color-mix(in srgb, #{v('accent')} 25%, transparent);
+  --mention-foreground: #{v('text.strong')};
+  --text-mention: #{v('accent.text')};
+
+  /* ---- borders ---- */
+  --border-subtle: #{v('glass.border')};
+  --border-normal: #{v('glass.border')};
+  --border-strong: #{v('glass.border')};
+  --border-muted: #{v('glass.border')};
+  --border-focus: #{v('accent')};
+  --app-frame-border: transparent;
+  --app-border-frame: transparent;
+  --chat-border: transparent;
+  --card-border-default: #{v('glass.border')};
+  --input-border-default: #{v('glass.border')};
+  --input-border-hover: color-mix(in srgb, #{v('accent')} 50%, transparent);
+
+  /* ---- text & icons ---- */
+  --text-default: #{v('text')};
+  --text-muted: #{v('text.muted')};
+  --text-subtle: #{v('text.muted')};
+  --text-strong: #{v('text.strong')};
+  --text-link: #{v('accent.text')};
+  --text-brand: #{v('accent.text')};
+  --chat-text-muted: #{v('text.muted')};
+  --channels-default: #{v('text.muted')};
+  --interactive-text-default: #{v('text.muted')};
+  --interactive-text-hover: #{v('text')};
+  --interactive-text-active: #{v('text.strong')};
+  --interactive-icon-default: #{v('text.muted')};
+  --interactive-icon-hover: #{v('text')};
+  --interactive-icon-active: #{v('text.strong')};
+  --input-background-default: #{v('chatbox.bg')};
+  --input-text-default: #{v('text')};
+  --input-placeholder-text-default: #{v('text.muted')};
+  --channeltextarea-background: #{v('chatbox.bg')};
+  --spine-default: #{v('accent')};
+
+  /* ---- brand (Discord's blurple) -> periwinkle ---- */
+  --background-brand: #{v('accent')};
+  --control-brand-foreground: #{v('accent')};
+  --control-brand-foreground-new: #{v('accent')};
+  --control-primary-background-default: #{v('accent')};
+  --control-primary-background-hover: #{v('accent.hover')};
+  --control-primary-background-active: #{v('accent.hover')};
+  --control-primary-border-default: transparent;
+  --control-primary-text-default: #{v('text.on-accent')};
+  --control-primary-text-hover: #{v('text.on-accent')};
+  --control-primary-text-active: #{v('text.on-accent')};
+  --control-primary-icon-default: #{v('text.on-accent')};
+
+  /* ---- status ---- */
+  --status-online: var(--online-color);
+  --status-positive: var(--success-color);
+  --status-warning: var(--warning-color);
+  --status-danger: var(--danger-color);
+  --status-speaking: #{v('ice')};
+  --text-status-online: var(--online-color);
+  --text-status-idle: var(--idle-color);
+  --text-status-dnd: var(--dnd-color);
+  --text-status-offline: var(--offline-color);
+  --text-feedback-positive: var(--success-color);
+  --text-feedback-critical: var(--danger-color);
+  --text-feedback-warning: var(--warning-color);
+
+  /* ---- scrollbars (Discord's own) ---- */
+  --wg-scrollbar-thumb: color-mix(in srgb, #{v('accent')} 55%, transparent);
+  --scrollbar-thin-thumb: var(--wg-scrollbar-thumb);
+  --scrollbar-thin-track: transparent;
+  --scrollbar-auto-thumb: var(--wg-scrollbar-thumb);
+  --scrollbar-auto-track: transparent;
+  --scrollbar-auto-scrollbar-color-thumb: var(--wg-scrollbar-thumb);
+  --scrollbar-auto-scrollbar-color-track: transparent;
+
+  /* ---- fonts ---- */
+  --font-primary: #{v('font.main')};
+  --font-display: #{v('font.main')};
+  --font-code: #{v('font.code')};
+}

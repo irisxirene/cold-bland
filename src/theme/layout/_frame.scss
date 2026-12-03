@@ -1,0 +1,58 @@
+@use 'backend' as *;
+
+// "Bento" layout: the channel list, chat, member list and user panel each float as their
+// own glass card over the wallpaper, with a small gap between them.
+// The cards are siblings (never nested), so every card can blur the wallpaper behind it.
+
+// space around and between the cards
+#{c(main content)} {
+  padding: 0 v('gap') v('gap');
+  gap: v('gap');
+}
+
+// the left column (server list + channel list) and the chat page are just containers
+:is(#{c(sidebar sidebar)}, #{c(main page)}, #{c(chat chat)}) {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+#{c(sidebar sidebar)}::after {
+  display: none; // Discord's divider line
+}
+
+// channel / DM list card - stops above the floating user panel
+#{c(sidebar list)} {
+  @include glass;
+  border: none;
+  margin-bottom: calc(var(--custom-app-panels-height, 0px) + #{v('gap')});
+  overflow: hidden;
+}
+// Discord ALSO reserves room for the user panel inside the server channel list (sized by
+// --custom-app-panels-height). The card already stops above the panel, so that room became a
+// big empty gap at the bottom of the card (taller while in a call/stream). Zero it inside.
+#{c(sidebar list)} > * {
+  --custom-app-panels-height: 0px !important;
+}
+
+// chat: the header and the message column are separate cards; the member list sits beside
+#{c(chat chat)} {
+  display: flex;
+  flex-direction: column;
+  gap: v('gap');
+}
+// (the header is either a direct <section> or wrapped in a subtitle container)
+#{c(chat chat)} > :is(section, #{c(chat subtitleContainer)}) {
+  @include glass;
+  border: none;
+}
+#{c(chat chatContent)} {
+  gap: v('gap');
+}
+#{c(chat chatContent)} > [class*='chatContent_'] {
+  @include glass;
+  overflow: hidden;
+}
+#{c(memberList wrap)} {
+  @include glass;
+  overflow: hidden;
+}

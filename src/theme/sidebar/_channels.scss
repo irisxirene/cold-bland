@@ -1,0 +1,33 @@
+@use 'backend' as *;
+
+// Channel rows: rounded, cool hover tint, content nudges right.
+#{c(sidebar server channels link)} {
+  border-radius: v('radius.small');
+  transition: background-color dur(0.15s) ease;
+}
+#{c(sidebar server channels linkTop)} {
+  transition: transform dur(0.2s) $spring;
+}
+#{c(sidebar server channels link)}:hover #{c(sidebar server channels linkTop)} {
+  transform: translateX(3px);
+}
+
+// selected channel: cool gradient wash + ice bar on the left
+#{c(sidebar server channels selected)} #{c(sidebar server channels link)} {
+  background: linear-gradient(90deg, color-mix(in srgb, #{v('accent')} 38%, transparent), color-mix(in srgb, #{v('lavender')} 18%, transparent));
+  box-shadow: inset 3px 0 0 v('ice');
+}
+#{c(sidebar server channels selected)} #{c(sidebar server channels icon)} {
+  color: v('accent.text');
+}
+
+// the voice channel you're connected to
+#{c(sidebar server channels connected)} #{c(sidebar server channels icon)} {
+  color: v('mint');
+}
+
+// category names (e.g. "TEXT CHANNELS") in ice
+#{c(sidebar server category name)} {
+  color: v('accent.text');
+  letter-spacing: 0.06em;
+}

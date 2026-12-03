@@ -1,0 +1,14 @@
+FrostGlass - a Vencord theme by irisxirene
+
+This project includes code from ClearVision v7
+  Copyright ClearVision Team
+  https://github.com/ClearVision/ClearVision-v7
+  Licensed under the Apache License, Version 2.0 (see LICENSE)
+
+Files taken from ClearVision:
+  src/backend/_classes.scss  - Discord class map and c() lookup function (unmodified,
+                               attribution header added)
+
+The project structure (src/start, src/backend, src/theme, dist/ and the build setup)
+follows ClearVision's layout. All theme styles in src/theme and src/vencord-theme are
+written from scratch for FrostGlass.
