@@ -16,6 +16,7 @@
 @use 'sass:map';
 @use 'sass:meta';
 @use 'sass:list';
+@use 'sass:string';
 
 @function s($value, $note: null, $user: true) {
   @return (value: $value, note: $note, user: $user);
@@ -23,6 +24,10 @@
 
 // ---- :root settings, grouped into the sections shown in the settings file ----
 $root: (
+  'PRESET': (
+    'preset': s(none, 'one-line color theme: none | sakura | aurora | ember | mono  (replaces the COLORS below)'),
+    'preset-background': s(on, 'on = the preset also paints its own background | off = keep your --background-image'),
+  ),
   'COLORS': (
     'accent-color': s(#8ab4f8, 'main accent (buttons, selection, highlights)'),
     'accent-hover': s(#6f9fef, 'accent on hover - best a little deeper'),
@@ -84,6 +89,47 @@ $root: (
     'motion': s(1, 'animation speed: 1 = normal, 2 = slower, 0 = off'),
     'watermark-name': s('FrostGlass', 'name in the top-left of the title bar'),
     'scrollbars': s(thin, 'thin = slim frosty bars | hidden = none (scroll with wheel / keys)'),
+  ),
+  'DECLUTTER (on = hidden)': (
+    'hide-gift-button': s(off, 'gift button in the message box'),
+    'hide-gif-button': s(off, 'GIF button in the message box'),
+    'hide-sticker-button': s(off, 'sticker button in the message box'),
+    'hide-app-launcher': s(off, 'apps button in the message box'),
+    'hide-nitro-upsells': s(off, 'Nitro and Shop in the DM list, server boost bar'),
+    'hide-active-now': s(off, 'Active Now column on the Friends page'),
+  ),
+);
+
+// ---- color presets, picked with --preset: <name> ----
+// colors: replace the COLORS settings. background: used while --preset-background is on.
+$presets: (
+  'sakura': (
+    colors: ('accent-color': #f2a7c3, 'accent-hover': #e98bb0, 'ice': #ffd1e3, 'lavender': #c9b3f5, 'mint': #a8e6cf),
+    background: (
+      radial-gradient(ellipse 60% 55% at 18% 18%, rgba(255, 209, 227, 0.55), transparent 70%),
+      radial-gradient(ellipse 55% 50% at 85% 80%, rgba(201, 179, 245, 0.5), transparent 70%),
+      linear-gradient(160deg, #a8798f, #b98aa6 45%, #5e4660)
+    ),
+  ),
+  'aurora': (
+    colors: ('accent-color': #6fe0b8, 'accent-hover': #4fcfa2, 'ice': #8fe8f0, 'lavender': #a3b8ff, 'mint': #9ef0c0),
+    background: (
+      radial-gradient(ellipse 60% 55% at 18% 18%, rgba(143, 232, 240, 0.5), transparent 70%),
+      radial-gradient(ellipse 55% 50% at 85% 80%, rgba(163, 184, 255, 0.45), transparent 70%),
+      linear-gradient(160deg, #3f6f78, #4f8a86 45%, #26404f)
+    ),
+  ),
+  'ember': (
+    colors: ('accent-color': #f6a96b, 'accent-hover': #ef8f4a, 'ice': #ffd29a, 'lavender': #f19a9a, 'mint': #c8e39a),
+    background: (
+      radial-gradient(ellipse 60% 55% at 18% 18%, rgba(255, 210, 154, 0.5), transparent 70%),
+      radial-gradient(ellipse 55% 50% at 85% 80%, rgba(241, 154, 154, 0.45), transparent 70%),
+      linear-gradient(160deg, #8a5a4a, #a06a52 45%, #4a3030)
+    ),
+  ),
+  'mono': (
+    colors: ('accent-color': #c9d1dc, 'accent-hover': #aeb8c6, 'ice': #dfe6ee, 'lavender': #b8bec8, 'mint': #c4d6cc),
+    background: (linear-gradient(160deg, #5e646e, #747b86 45%, #3a3e45)),
   ),
 );
 
@@ -217,6 +263,37 @@ $appearances: (
       // notes only on the first block, the others have the same lines
       @include _declare(map.get($a, 'vars'), $user, $first, $full);
     }
+    // Values built from other settings (e.g. accent-text from --accent-color) are worked out
+    // where they are declared. Presets change the colors on <body>, so declare these again
+    // there, or they would keep the colors from <html>.
+    @if not $user {
+      #{map.get($a, 'selector')} > body {
+        @each $name, $e in map.get($a, 'vars') {
+          @if string.index(meta.inspect(map.get($e, 'value')), 'var(') {
+            --#{$name}: #{meta.inspect(map.get($e, 'value'))};
+          }
+        }
+      }
+    }
     $first: false;
+  }
+}
+
+// --preset: <name>. Style queries can't target <html> itself, so the preset is applied on
+// <body>; theme/base/_tokens.scss also declares Discord's tokens on <body> so they follow it.
+@mixin presets {
+  @each $name, $p in $presets {
+    @container style(--preset: #{$name}) {
+      body {
+        @each $var, $value in map.get($p, 'colors') {
+          --#{$var}: #{$value};
+        }
+      }
+    }
+    @container style(--preset: #{$name}) and style(--preset-background: on) {
+      body {
+        --background-image: #{meta.inspect(map.get($p, 'background'))};
+      }
+    }
   }
 }

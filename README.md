@@ -18,7 +18,7 @@ Cool icy tones, frosted-glass cards floating over your wallpaper, and soft sprin
 
 ## Install
 
-1. Download [`FrostGlass.theme.css`](FrostGlass.theme.css) (simple settings) **or** [`theme.css`](theme.css) (every setting + color presets).
+1. Download [`FrostGlass.theme.css`](FrostGlass.theme.css) (simple settings) **or** [`theme.css`](theme.css) (every setting, including the advanced ones).
 2. Put it in `%appdata%\Vencord\themes` (or **Settings → Vencord → Themes → Open Themes Folder**).
 3. Turn it on in **Settings → Vencord → Themes** (turn other themes off, and use only one of the two files) and press **Ctrl+R**.
 
@@ -47,10 +47,34 @@ Open `FrostGlass.theme.css` in a text editor. Every setting has a comment. For e
 --performance-mode: off;      /* on by default (smooth, no live blur); off = full frosted glass */
 ```
 
-Want more control? Use [`theme.css`](theme.css) instead. It has everything above plus the advanced settings
-(card outlines, shadows, hover and selected tints, code blocks, text colors for each appearance) and four
-ready-made color presets: **Sakura**, **Aurora**, **Ember** and **Mono**. To use a preset, delete the two
-comment lines around it.
+### Color presets
+
+Change the whole palette with one line:
+
+```css
+--preset: sakura;             /* none | sakura | aurora | ember | mono */
+--preset-background: off;     /* keep your own --background-image with the preset */
+```
+
+### Declutter
+
+Hide parts of Discord you don't use. Set any of these to `on`:
+
+```css
+--hide-gift-button: on;       /* message box buttons */
+--hide-gif-button: on;
+--hide-sticker-button: on;
+--hide-app-launcher: on;
+--hide-nitro-upsells: on;     /* Nitro and Shop in the DM list, server boost bar */
+--hide-active-now: on;        /* Active Now column on the Friends page */
+```
+
+The message-box buttons are found by their label, so those four work with Discord in English.
+
+### Every setting
+
+Want more control? Use [`theme.css`](theme.css) instead. It has everything above plus the advanced settings:
+card outlines, shadows, hover and selected tints, code blocks and text colors for each appearance.
 
 ## Development
 
@@ -71,10 +95,14 @@ The project follows [ClearVision](https://github.com/ClearVision/ClearVision-v7)
 
 ```bash
 npm install          # once
+npm run dev          # rebuild on every save and install into Vencord's themes folder
 npm test             # compile to test/ + test/FrostGlass-local.theme.css (works without GitHub)
 npm run build        # compile minified CSS to public/ + both settings files
 npm run build:ext    # build the browser extension in extension/
 ```
+
+With `npm run dev` running, turn on **FrostGlass (local test build)** in Vencord (and the hosted FrostGlass
+files off). Every save rebuilds it in under a second. For Vesktop or another folder, set `VENCORD_THEMES` first.
 
 Pushing to `main` builds the CSS and publishes `public/` to GitHub Pages (the `gh-pages` branch) automatically.
 

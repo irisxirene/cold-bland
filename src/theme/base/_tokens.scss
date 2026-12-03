@@ -5,8 +5,10 @@
 // Re-defining them here with the same specificity (this file loads later) re-colors the
 // whole app at once. Nitro profile themes (.custom-user-profile-theme.theme-*) and
 // high-contrast mode use stronger selectors, so they keep their own colors.
+// They are declared on <body> too: a --preset changes the colors on <body> (style queries
+// can't reach <html>), and the tokens must be worked out again there to pick it up.
 
-:is(.theme-dark, .theme-light, .theme-darker, .theme-midnight) {
+:is(.theme-dark, .theme-light, .theme-darker, .theme-midnight, body) {
   /* ---- app surfaces: see-through, the wallpaper and glass cards show instead ---- */
   --background-base-lowest: transparent;
   --background-base-lower: transparent;

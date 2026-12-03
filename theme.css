@@ -2,7 +2,7 @@
  * @name FrostGlass Full
  * @author irisxirene
  * @version 0.1.0
- * @description Light, frosty glassmorphism theme for Vencord. Full customize file: every setting, plus color presets.
+ * @description Light, frosty glassmorphism theme for Vencord. Full customize file: every setting, including the advanced ones.
  * @source https://github.com/irisxirene/cold-bland
  * @website https://irisxirene.github.io/cold-bland
  */
@@ -13,8 +13,8 @@
  */
 /* HOW TO USE
  * This is the full version of FrostGlass.theme.css: it has the same settings plus the
- * advanced ones (outlines, shadows, hover tints, text colors for each appearance) and
- * ready-made color presets. Turn on only ONE of the two files in Vencord.
+ * advanced ones (outlines, shadows, hover tints, text colors for each appearance).
+ * Turn on only ONE of the two files in Vencord.
  *
  * Change a value, save, then press Ctrl+R in Discord.
  * Delete a line to go back to its default.
@@ -26,6 +26,11 @@
    SETTINGS
    ========================================================================== */
 :root {
+  /* ---------- PRESET ---------- */
+  /* one-line color theme: none | sakura | aurora | ember | mono  (replaces the COLORS below) */
+  --preset: none;
+  /* on = the preset also paints its own background | off = keep your --background-image */
+  --preset-background: on;
   /* ---------- COLORS ---------- */
   /* main accent (buttons, selection, highlights) */
   --accent-color: #8ab4f8;
@@ -91,6 +96,19 @@
   --watermark-name: "FrostGlass";
   /* thin = slim frosty bars | hidden = none (scroll with wheel / keys) */
   --scrollbars: thin;
+  /* ---------- DECLUTTER (on = hidden) ---------- */
+  /* gift button in the message box */
+  --hide-gift-button: off;
+  /* GIF button in the message box */
+  --hide-gif-button: off;
+  /* sticker button in the message box */
+  --hide-sticker-button: off;
+  /* apps button in the message box */
+  --hide-app-launcher: off;
+  /* Nitro and Shop in the DM list, server boost bar */
+  --hide-nitro-upsells: off;
+  /* Active Now column on the Friends page */
+  --hide-active-now: off;
 }
 
 /* ==========================================================================
@@ -186,51 +204,6 @@
   --accent-text: var(--ice);
 }
 
-/* ==========================================================================
-   COLOR PRESETS - to use one, delete the opening line with "PRESET" and the
-   closing star-slash line under it. Use only one preset at a time. A preset
-   overrides the COLORS and the background above.
-   ========================================================================== */
-/* PRESET: Sakura - pink blossom glass
-:root {
-  --accent-color: #f2a7c3;
-  --accent-hover: #e98bb0;
-  --ice: #ffd1e3;
-  --lavender: #c9b3f5;
-  --mint: #a8e6cf;
-  --background-image: radial-gradient(ellipse 60% 55% at 18% 18%, rgba(255, 209, 227, 0.55), transparent 70%), radial-gradient(ellipse 55% 50% at 85% 80%, rgba(201, 179, 245, 0.5), transparent 70%), linear-gradient(160deg, #a8798f, #b98aa6 45%, #5e4660);
-}
-*/
-/* PRESET: Aurora - northern-lights green and teal
-:root {
-  --accent-color: #6fe0b8;
-  --accent-hover: #4fcfa2;
-  --ice: #8fe8f0;
-  --lavender: #a3b8ff;
-  --mint: #9ef0c0;
-  --background-image: radial-gradient(ellipse 60% 55% at 18% 18%, rgba(143, 232, 240, 0.5), transparent 70%), radial-gradient(ellipse 55% 50% at 85% 80%, rgba(163, 184, 255, 0.45), transparent 70%), linear-gradient(160deg, #3f6f78, #4f8a86 45%, #26404f);
-}
-*/
-/* PRESET: Ember - warm sunset glass
-:root {
-  --accent-color: #f6a96b;
-  --accent-hover: #ef8f4a;
-  --ice: #ffd29a;
-  --lavender: #f19a9a;
-  --mint: #c8e39a;
-  --background-image: radial-gradient(ellipse 60% 55% at 18% 18%, rgba(255, 210, 154, 0.5), transparent 70%), radial-gradient(ellipse 55% 50% at 85% 80%, rgba(241, 154, 154, 0.45), transparent 70%), linear-gradient(160deg, #8a5a4a, #a06a52 45%, #4a3030);
-}
-*/
-/* PRESET: Mono - plain grey frost, no color
-:root {
-  --accent-color: #c9d1dc;
-  --accent-hover: #aeb8c6;
-  --ice: #dfe6ee;
-  --lavender: #b8bec8;
-  --mint: #c4d6cc;
-  --background-image: linear-gradient(160deg, #5e646e, #747b86 45%, #3a3e45);
-}
-*/
 /* ==========================================================================
    YOUR OWN CSS - anything below here overrides the theme.
    ========================================================================== */

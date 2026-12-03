@@ -6,6 +6,7 @@
   "license": "Apache-2.0",
   "author": "irisxirene",
   "scripts": {
+    "dev": "node scripts/dev.mjs",
     "test": "sass src:test --load-path=src --style=expanded --no-source-map --no-charset && sass dist:test --load-path=src --style=expanded --no-source-map --no-charset && node scripts/build-local.mjs",
     "build": "npm run build:min && npm run build:dist",
     "build:min": "sass src:public --load-path=src --style=compressed --no-source-map --no-charset && postcss public/*.css -r -u autoprefixer --no-map",

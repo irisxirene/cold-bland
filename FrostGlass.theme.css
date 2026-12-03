@@ -19,6 +19,11 @@
    Delete a line to go back to its default.
    ========================================================================== */
 :root {
+  /* ---------- PRESET ---------- */
+  /* one-line color theme: none | sakura | aurora | ember | mono  (replaces the COLORS below) */
+  --preset: none;
+  /* on = the preset also paints its own background | off = keep your --background-image */
+  --preset-background: on;
   /* ---------- COLORS ---------- */
   /* main accent (buttons, selection, highlights) */
   --accent-color: #8ab4f8;
@@ -78,6 +83,19 @@
   --watermark-name: "FrostGlass";
   /* thin = slim frosty bars | hidden = none (scroll with wheel / keys) */
   --scrollbars: thin;
+  /* ---------- DECLUTTER (on = hidden) ---------- */
+  /* gift button in the message box */
+  --hide-gift-button: off;
+  /* GIF button in the message box */
+  --hide-gif-button: off;
+  /* sticker button in the message box */
+  --hide-sticker-button: off;
+  /* apps button in the message box */
+  --hide-app-launcher: off;
+  /* Nitro and Shop in the DM list, server boost bar */
+  --hide-nitro-upsells: off;
+  /* Active Now column on the Friends page */
+  --hide-active-now: off;
 }
 
 /* ==========================================================================

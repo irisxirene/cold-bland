@@ -1,4 +1,5 @@
 @use 'backend' as *;
+@use 'declutter'; // --hide-... switches
 
 ::selection {
   background: color-mix(in srgb, #{v('accent')} 40%, transparent);

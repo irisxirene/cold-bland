@@ -1,0 +1,50 @@
+@use 'backend' as *;
+
+// DECLUTTER switches (--hide-...: on). Each block only applies while its switch is on.
+// The message-box buttons have no class of their own, so they are found by their label.
+// Discord writes that label in your language: these switches work with Discord in English.
+
+$bar: c(chatForm buttons);
+$box: c(chatForm channelTextArea);
+
+@mixin _hide-bar-button($label) {
+  // the button, and the wrapper around it so no empty gap is left
+  #{$bar} [aria-label='#{$label}'],
+  #{$bar} > :has(> [aria-label='#{$label}']),
+  #{c(chatForm buttonContainer)}:has([aria-label='#{$label}']) {
+    display: none !important;
+  }
+}
+
+@container style(--hide-gift-button: on) {
+  @include _hide-bar-button('Send a gift');
+}
+
+@container style(--hide-gif-button: on) {
+  @include _hide-bar-button('Open GIF picker');
+}
+
+@container style(--hide-sticker-button: on) {
+  @include _hide-bar-button('Open sticker picker');
+}
+
+@container style(--hide-app-launcher: on) {
+  @include _hide-bar-button('Apps');
+  #{$box} [class*='channelAppLauncher'] {
+    display: none !important;
+  }
+}
+
+// Nitro and Shop links are found by where they go, so this one works in every language.
+@container style(--hide-nitro-upsells: on) {
+  li:has(a[href='/store'], a[href='/shop']),
+  #{c(sidebar boostProgressBarContainer)} {
+    display: none !important;
+  }
+}
+
+@container style(--hide-active-now: on) {
+  #{c(friends nowPlayingColumn)} {
+    display: none !important;
+  }
+}
