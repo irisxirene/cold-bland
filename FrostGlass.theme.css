@@ -3,8 +3,8 @@
  * @author irisxirene
  * @version 0.1.0
  * @description Light, frosty glassmorphism theme for Vencord. Edit the settings below to make it yours.
- * @source https://github.com/irisxirene/YOUR-REPO
- * @website https://irisxirene.github.io/YOUR-REPO
+ * @source https://github.com/irisxirene/cold-bland
+ * @website https://irisxirene.github.io/cold-bland
  */
 /* CREDITS
  * Project structure and the Discord class map come from ClearVision v7
@@ -12,8 +12,8 @@
  * All FrostGlass styles are written from scratch.
  */
 /* Loads the theme. Don't remove these lines. */
-@import url("https://irisxirene.github.io/YOUR-REPO/main.css");
-@import url("https://irisxirene.github.io/YOUR-REPO/vencord.css");
+@import url("https://irisxirene.github.io/cold-bland/main.css");
+@import url("https://irisxirene.github.io/cold-bland/vencord.css");
 /* ==========================================================================
    SETTINGS - change a value, save, then press Ctrl+R in Discord.
    Delete a line to go back to its default.

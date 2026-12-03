@@ -4,9 +4,13 @@
 //   src/main.scss              -> emits ALL of them as the defaults (main.css)
 //   dist/FrostGlass.theme.scss  -> emits the user-facing ones, with their notes,
 //                                 as the editable settings file (FrostGlass.theme.css)
+//   dist/theme.scss            -> emits the user-facing AND advanced ones, with notes,
+//                                 as the full customize file (theme.css)
 //
-// So a value is changed once, here, and both files follow.
-//   s($value, $note, $user)   $user: false = internal, not shown in the settings file
+// So a value is changed once, here, and all files follow.
+//   s($value, $note, $user)   $user: true       = in both settings files
+//                                    'advanced' = only in the full file (theme.css)
+//                                    false      = internal, only in main.css
 // Values containing commas (gradients, font lists) must be wrapped in ( ).
 // ============================================================================
 @use 'sass:map';
@@ -28,7 +32,7 @@ $root: (
     'snow': s(#eef4fb, null, false),
     'slate': s(#1e2838, null, false),
     'danger-color': s(#ef7b8c),
-    'warning-color': s(#f3d38a, null, false),
+    'warning-color': s(#f3d38a, 'warning text & icons', 'advanced'),
     'success-color': s(#8fdcc0),
   ),
   'STATUS': (
@@ -53,13 +57,13 @@ $root: (
     'background-size': s(cover, 'cover = fill | contain = whole picture'),
     'background-blur': s(0px, 'blur the picture, e.g. 8px (costs a little performance)'),
     'background-brightness': s(1, '0.8 = darker, 1.2 = brighter'),
-    'background-zoom': s(1.03, null, false),
+    'background-zoom': s(1.03, 'zooms the picture a little so blurred edges never show; 1 = no zoom', 'advanced'),
   ),
   'GLASS': (
     'glass-blur': s(16px, 'frosting strength of all glass cards; 0px = clear (fastest on slow PCs)'),
     'glass-saturation': s(1.4, 'color richness seen through the glass'),
     // the live frosting used by every glass surface; performance mode swaps it for none
-    'glass-filter': s(blur(var(--glass-blur)) saturate(var(--glass-saturation)), null, false),
+    'glass-filter': s(blur(var(--glass-blur)) saturate(var(--glass-saturation)), 'the frosting filter itself (only used when --performance-mode is off)', 'advanced'),
   ),
   'SHAPE & LAYOUT': (
     'gap': s(10px, 'space between the floating cards'),
@@ -94,18 +98,18 @@ $appearances: (
       'background-overlay': s(rgba(240, 247, 255, 0.35), 'tint over the whole wallpaper'),
       'glass-bg': s(rgba(248, 251, 255, 0.6), 'channel list, chat, member list, user panel'),
       'glass-bg-strong': s(rgba(248, 251, 255, 0.88), 'menus, popouts, modals, settings'),
-      'glass-border': s(rgba(60, 90, 130, 0.16), null, false),
-      'glass-highlight': s(rgba(255, 255, 255, 0.7), null, false),
-      'glass-shadow': s((0 10px 30px -12px rgba(40, 70, 110, 0.3)), null, false),
-      'tint': s(rgba(70, 110, 170, 0.08), null, false),
-      'tint-strong': s(rgba(70, 110, 170, 0.14), null, false),
+      'glass-border': s(rgba(60, 90, 130, 0.16), 'thin outline around glass cards', 'advanced'),
+      'glass-highlight': s(rgba(255, 255, 255, 0.7), 'light line along the top edge of cards', 'advanced'),
+      'glass-shadow': s((0 10px 30px -12px rgba(40, 70, 110, 0.3)), 'shadow under cards and popouts', 'advanced'),
+      'tint': s(rgba(70, 110, 170, 0.08), 'hover background (rows, buttons, modal footers)', 'advanced'),
+      'tint-strong': s(rgba(70, 110, 170, 0.14), 'selected / pressed background', 'advanced'),
       'chatbox-background': s(rgba(250, 252, 255, 0.68), 'message box'),
-      'code-background': s(rgba(60, 90, 140, 0.08), null, false),
+      'code-background': s(rgba(60, 90, 140, 0.08), 'code blocks', 'advanced'),
       'text-color': s(#2a3850),
       'text-muted-color': s(#63728a),
-      'text-strong-color': s(#121c2c, null, false),
-      'text-on-accent': s(#0f1a2a, null, false),
-      'accent-text': s(color-mix(in srgb, var(--accent-color) 50%, #10213a), null, false),
+      'text-strong-color': s(#121c2c, 'headings, names, active items', 'advanced'),
+      'text-on-accent': s(#0f1a2a, 'text on accent-colored buttons', 'advanced'),
+      'accent-text': s(color-mix(in srgb, var(--accent-color) 50%, #10213a), 'the accent used as text: links, mentions', 'advanced'),
     ),
   ),
   'ASH': (
@@ -115,18 +119,18 @@ $appearances: (
       'background-overlay': s(rgba(14, 22, 36, 0.12)),
       'glass-bg': s(rgba(36, 48, 68, 0.34)),
       'glass-bg-strong': s(rgba(34, 45, 64, 0.8)),
-      'glass-border': s(rgba(210, 230, 255, 0.16), null, false),
-      'glass-highlight': s(rgba(235, 245, 255, 0.1), null, false),
-      'glass-shadow': s((0 10px 30px -12px rgba(5, 12, 25, 0.5)), null, false),
-      'tint': s(rgba(220, 235, 255, 0.07), null, false),
-      'tint-strong': s(rgba(220, 235, 255, 0.13), null, false),
+      'glass-border': s(rgba(210, 230, 255, 0.16), 'thin outline around glass cards', 'advanced'),
+      'glass-highlight': s(rgba(235, 245, 255, 0.1), 'light line along the top edge of cards', 'advanced'),
+      'glass-shadow': s((0 10px 30px -12px rgba(5, 12, 25, 0.5)), 'shadow under cards and popouts', 'advanced'),
+      'tint': s(rgba(220, 235, 255, 0.07), 'hover background (rows, buttons, modal footers)', 'advanced'),
+      'tint-strong': s(rgba(220, 235, 255, 0.13), 'selected / pressed background', 'advanced'),
       'chatbox-background': s(rgba(22, 32, 50, 0.3)),
-      'code-background': s(rgba(10, 18, 32, 0.4), null, false),
+      'code-background': s(rgba(10, 18, 32, 0.4), 'code blocks', 'advanced'),
       'text-color': s(#e8f0fa),
       'text-muted-color': s(#aab8cc),
-      'text-strong-color': s(#ffffff, null, false),
-      'text-on-accent': s(#0f1a2a, null, false),
-      'accent-text': s(var(--ice), null, false),
+      'text-strong-color': s(#ffffff, 'headings, names, active items', 'advanced'),
+      'text-on-accent': s(#0f1a2a, 'text on accent-colored buttons', 'advanced'),
+      'accent-text': s(var(--ice), 'the accent used as text: links, mentions', 'advanced'),
     ),
   ),
   'DARK': (
@@ -136,18 +140,18 @@ $appearances: (
       'background-overlay': s(rgba(10, 16, 28, 0.25)),
       'glass-bg': s(rgba(26, 36, 52, 0.48)),
       'glass-bg-strong': s(rgba(22, 31, 46, 0.86)),
-      'glass-border': s(rgba(210, 230, 255, 0.13), null, false),
-      'glass-highlight': s(rgba(235, 245, 255, 0.07), null, false),
-      'glass-shadow': s((0 10px 30px -12px rgba(3, 8, 18, 0.6)), null, false),
-      'tint': s(rgba(220, 235, 255, 0.06), null, false),
-      'tint-strong': s(rgba(220, 235, 255, 0.11), null, false),
+      'glass-border': s(rgba(210, 230, 255, 0.13), 'thin outline around glass cards', 'advanced'),
+      'glass-highlight': s(rgba(235, 245, 255, 0.07), 'light line along the top edge of cards', 'advanced'),
+      'glass-shadow': s((0 10px 30px -12px rgba(3, 8, 18, 0.6)), 'shadow under cards and popouts', 'advanced'),
+      'tint': s(rgba(220, 235, 255, 0.06), 'hover background (rows, buttons, modal footers)', 'advanced'),
+      'tint-strong': s(rgba(220, 235, 255, 0.11), 'selected / pressed background', 'advanced'),
       'chatbox-background': s(rgba(16, 24, 38, 0.4)),
-      'code-background': s(rgba(8, 14, 26, 0.45), null, false),
+      'code-background': s(rgba(8, 14, 26, 0.45), 'code blocks', 'advanced'),
       'text-color': s(#e6eef8),
       'text-muted-color': s(#9fadc2),
-      'text-strong-color': s(#ffffff, null, false),
-      'text-on-accent': s(#0f1a2a, null, false),
-      'accent-text': s(var(--ice), null, false),
+      'text-strong-color': s(#ffffff, 'headings, names, active items', 'advanced'),
+      'text-on-accent': s(#0f1a2a, 'text on accent-colored buttons', 'advanced'),
+      'accent-text': s(var(--ice), 'the accent used as text: links, mentions', 'advanced'),
     ),
   ),
   'ONYX': (
@@ -157,18 +161,18 @@ $appearances: (
       'background-overlay': s(rgba(5, 8, 14, 0.42)),
       'glass-bg': s(rgba(14, 19, 28, 0.66)),
       'glass-bg-strong': s(rgba(10, 14, 22, 0.9)),
-      'glass-border': s(rgba(210, 230, 255, 0.1), null, false),
-      'glass-highlight': s(rgba(235, 245, 255, 0.05), null, false),
-      'glass-shadow': s((0 10px 30px -12px rgba(0, 0, 0, 0.75)), null, false),
-      'tint': s(rgba(220, 235, 255, 0.045), null, false),
-      'tint-strong': s(rgba(220, 235, 255, 0.09), null, false),
+      'glass-border': s(rgba(210, 230, 255, 0.1), 'thin outline around glass cards', 'advanced'),
+      'glass-highlight': s(rgba(235, 245, 255, 0.05), 'light line along the top edge of cards', 'advanced'),
+      'glass-shadow': s((0 10px 30px -12px rgba(0, 0, 0, 0.75)), 'shadow under cards and popouts', 'advanced'),
+      'tint': s(rgba(220, 235, 255, 0.045), 'hover background (rows, buttons, modal footers)', 'advanced'),
+      'tint-strong': s(rgba(220, 235, 255, 0.09), 'selected / pressed background', 'advanced'),
       'chatbox-background': s(rgba(8, 12, 20, 0.55)),
-      'code-background': s(rgba(4, 8, 14, 0.5), null, false),
+      'code-background': s(rgba(4, 8, 14, 0.5), 'code blocks', 'advanced'),
       'text-color': s(#dde6f2),
       'text-muted-color': s(#93a1b6),
-      'text-strong-color': s(#ffffff, null, false),
-      'text-on-accent': s(#0f1a2a, null, false),
-      'accent-text': s(var(--ice), null, false),
+      'text-strong-color': s(#ffffff, 'headings, names, active items', 'advanced'),
+      'text-on-accent': s(#0f1a2a, 'text on accent-colored buttons', 'advanced'),
+      'accent-text': s(var(--ice), 'the accent used as text: links, mentions', 'advanced'),
     ),
   ),
 );
@@ -177,9 +181,15 @@ $appearances: (
 // $user: false = every setting (defaults in main.css)
 //        true  = only user-facing ones, with notes (the settings file)
 
-@mixin _declare($vars, $user, $notes: true) {
+// $full: true = also the 'advanced' settings (the full customize file)
+@function _shown($e, $user, $full) {
+  $u: map.get($e, 'user');
+  @return not $user or $u == true or ($full and $u == 'advanced');
+}
+
+@mixin _declare($vars, $user, $notes: true, $full: false) {
   @each $name, $e in $vars {
-    @if not $user or map.get($e, 'user') {
+    @if _shown($e, $user, $full) {
       @if $user and $notes and map.get($e, 'note') {
         /* #{map.get($e, 'note')} */
       }
@@ -188,24 +198,24 @@ $appearances: (
   }
 }
 
-@mixin root($user: false) {
+@mixin root($user: false, $full: false) {
   :root {
     @each $section, $vars in $root {
       @if $user {
         /* ---------- #{$section} ---------- */
       }
-      @include _declare($vars, $user);
+      @include _declare($vars, $user, true, $full);
     }
   }
 }
 
-@mixin appearances($user: false) {
+@mixin appearances($user: false, $full: false) {
   $first: true;
   @each $label, $a in $appearances {
     /* #{$label} - #{map.get($a, 'about')} */
     #{map.get($a, 'selector')} {
       // notes only on the first block, the others have the same lines
-      @include _declare(map.get($a, 'vars'), $user, $first);
+      @include _declare(map.get($a, 'vars'), $user, $first, $full);
     }
     $first: false;
   }
